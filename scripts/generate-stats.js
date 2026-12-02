@@ -120,15 +120,15 @@ function escapeXml(value) {
 }
 
 const ICONS = {
-    star: '<path d="M8 1.2 9.7 5.7l4.9.2-3.8 3 1.3 4.6L8 10.8 3.9 13.5l1.3-4.6-3.8-3 4.9-.2Z" fill="none" stroke="#4d4d4d" stroke-width="1.3" stroke-linejoin="round"/>',
-    commit: '<g fill="none" stroke="#4d4d4d" stroke-width="1.4" stroke-linecap="round"><path d="M1 8h4.2M10.8 8H15"/><circle cx="8" cy="8" r="3"/></g>',
-    pr: '<g fill="none" stroke="#4d4d4d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="3" r="1.8"/><circle cx="12" cy="13" r="1.8"/><path d="M4 4.8V13"/><path d="M12 11.2V7a2 2 0 0 0-2-2H7.6"/><path d="m9.4 3-2 2 2 2"/></g>',
-    issue: '<g fill="none" stroke="#4d4d4d" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><circle cx="8" cy="8" r="1.6" fill="#4d4d4d" stroke="none"/></g>',
-    contributed: '<g fill="none" stroke="#4d4d4d" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M8 5v6M5 8h6"/></g>',
+    star: '<path d="M8 1.2 9.7 5.7l4.9.2-3.8 3 1.3 4.6L8 10.8 3.9 13.5l1.3-4.6-3.8-3 4.9-.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+    commit: '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 8h4.2M10.8 8H15"/><circle cx="8" cy="8" r="3"/></g>',
+    pr: '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="3" r="1.8"/><circle cx="12" cy="13" r="1.8"/><path d="M4 4.8V13"/><path d="M12 11.2V7a2 2 0 0 0-2-2H7.6"/><path d="m9.4 3-2 2 2 2"/></g>',
+    issue: '<g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></g>',
+    contributed: '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M8 5v6M5 8h6"/></g>',
 };
 
 function icon(kind, x, row) {
-    return `<g transform="translate(${x}, ${row - 13})">${ICONS[kind]}</g>`;
+    return `<g class="icon" transform="translate(${x}, ${row - 13})">${ICONS[kind]}</g>`;
 }
 
 function statRow(kind, label, value, iconX, valueX, row) {
@@ -155,12 +155,32 @@ function buildSvg(stats) {
 
     return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" fill="none" role="img" aria-label="${escapeXml(stats.login)}'s GitHub Stats">
   <style>
-    .title { font: 600 18px ${fontStack}; fill: #2f80ed; }
-    .label { font: 600 14px ${fontStack}; fill: #333333; }
-    .value { font: 700 14px ${fontStack}; fill: #333333; }
-    .foot { font: 400 11px ${fontStack}; fill: #8b949e; }
+    svg {
+      --bg: #fffefe;
+      --border: #e4e2e2;
+      --text: #333333;
+      --muted: #8b949e;
+      --title: #2f80ed;
+      --icon: #4d4d4d;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #0d1117;
+        --border: #30363d;
+        --text: #c9d1d9;
+        --muted: #8b949e;
+        --title: #58a6ff;
+        --icon: #c9d1d9;
+      }
+    }
+    .title { font: 600 18px ${fontStack}; fill: var(--title); }
+    .label { font: 600 14px ${fontStack}; fill: var(--text); }
+    .value { font: 700 14px ${fontStack}; fill: var(--text); }
+    .foot { font: 400 11px ${fontStack}; fill: var(--muted); }
+    .bg { fill: var(--bg); stroke: var(--border); }
+    .icon { color: var(--icon); }
   </style>
-  <rect x="0.5" y="0.5" width="494" height="194" rx="4.5" fill="#fffefe" stroke="#e4e2e2"/>
+  <rect class="bg" x="0.5" y="0.5" width="494" height="194" rx="4.5"/>
   <text class="title" x="25" y="37">${escapeXml(stats.login)}'s GitHub Stats</text>
   ${leftRows.join('\n  ')}
   ${rightRows.join('\n  ')}
