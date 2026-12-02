@@ -6,7 +6,7 @@
 <h3>My GitHub Statistics</h3>
 <div>
   <a width="495" href="https://github.com/zimo0o0omiz">
-      <img src="https://github-readme-stats.vercel.app/api?username=zimo0o0omiz&show_icons=true&count_private=true"/>
+      <img src="assets/stats.svg" width="495" height="195" alt="GitHub Stats"/>
   </a>
 </div>
 

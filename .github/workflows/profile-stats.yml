@@ -1,0 +1,49 @@
+name: Update GitHub Stats Card
+
+on:
+  push:
+    branches: [master]
+    # 机器人提交只改 assets/stats.svg，忽略它避免自身触发（GITHUB_TOKEN 推送本身也不会触发新 workflow，这里双保险）
+    paths-ignore:
+      - "assets/stats.svg"
+  schedule:
+    # 每天 UTC 03:17（北京时间 11:17）更新一次
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-github-stats
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate stats SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: node scripts/generate-stats.js
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg
+          if git diff --cached --quiet; then
+            echo "统计无变化，跳过提交"
+          else
+            git commit -m "chore: update GitHub stats card"
+            git push
+          fi
