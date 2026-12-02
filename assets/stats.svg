@@ -9,18 +9,18 @@
   <text class="title" x="25" y="37">zimo0o0omiz's GitHub Stats</text>
   <g transform="translate(25, 57)"><path d="M8 1.2 9.7 5.7l4.9.2-3.8 3 1.3 4.6L8 10.8 3.9 13.5l1.3-4.6-3.8-3 4.9-.2Z" fill="none" stroke="#4d4d4d" stroke-width="1.3" stroke-linejoin="round"/></g>
   <text class="label" x="48" y="70">Stars</text>
-  <text class="value" text-anchor="end" x="235" y="70">—</text>
+  <text class="value" text-anchor="end" x="235" y="70">1,427</text>
   <g transform="translate(25, 92)"><g fill="none" stroke="#4d4d4d" stroke-width="1.4" stroke-linecap="round"><path d="M1 8h4.2M10.8 8H15"/><circle cx="8" cy="8" r="3"/></g></g>
   <text class="label" x="48" y="105">Commits</text>
-  <text class="value" text-anchor="end" x="235" y="105">—</text>
+  <text class="value" text-anchor="end" x="235" y="105">559</text>
   <g transform="translate(25, 127)"><g fill="none" stroke="#4d4d4d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="3" r="1.8"/><circle cx="12" cy="13" r="1.8"/><path d="M4 4.8V13"/><path d="M12 11.2V7a2 2 0 0 0-2-2H7.6"/><path d="m9.4 3-2 2 2 2"/></g></g>
   <text class="label" x="48" y="140">Pull Requests</text>
-  <text class="value" text-anchor="end" x="235" y="140">—</text>
+  <text class="value" text-anchor="end" x="235" y="140">1</text>
   <g transform="translate(260, 57)"><g fill="none" stroke="#4d4d4d" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><circle cx="8" cy="8" r="1.6" fill="#4d4d4d" stroke="none"/></g></g>
   <text class="label" x="283" y="70">Issues</text>
-  <text class="value" text-anchor="end" x="470" y="70">—</text>
+  <text class="value" text-anchor="end" x="470" y="70">2</text>
   <g transform="translate(260, 92)"><g fill="none" stroke="#4d4d4d" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M8 5v6M5 8h6"/></g></g>
   <text class="label" x="283" y="105">Contributed to</text>
-  <text class="value" text-anchor="end" x="470" y="105">—</text>
-  <text class="foot" x="25" y="178">Waiting for the first GitHub Actions run</text>
+  <text class="value" text-anchor="end" x="470" y="105">3</text>
+  <text class="foot" x="25" y="178">Updated: 2026-12-02 11:14 UTC</text>
 </svg>
